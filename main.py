@@ -4,6 +4,10 @@ Writes the DIY inspired-by recipe to entry.txt in MAKEFUN_OUTPUT_DIR
 (fallback /output). Deterministic, stdlib only, no network, no clock.
 """
 
+# Determinism guarantee: no network, no clock, no randomness, no env
+# input beyond the output directory. The same ENTRY string is written
+# every run, so entry.txt is byte-identical across runs and machines.
+
 import os
 
 ENTRY = (
@@ -32,6 +36,9 @@ ENTRY = (
     "lasts 8\u201312 hours. Patch-test first; oakmoss only ever diluted. "
     "Store dark and cool; keeps 12 months."
 )
+
+# Name of the output file written by main().
+ENTRY_FILENAME = "entry.txt"
 
 
 def main():
